@@ -105,14 +105,14 @@ def install_vendor(image, temp):
         run("/usr/bin/hdiutil", "detach", dev)
 
 
-def build_panel(vendor, dst):
+def build_panel(vendor, dst, architecture=None, signing_identity=None):
     compiler = run("/usr/bin/xcrun", "--find", "swiftc", capture_output=True, text=True).stdout.strip()
     contents = dst / "Contents"
     executable = contents / "MacOS" / "DesktopPanel"
     executable.parent.mkdir(parents=True)
     sources = sorted((ROOT / "panel").glob("*.swift"))
     sdk = run("/usr/bin/xcrun", "--sdk", "macosx", "--show-sdk-path", capture_output=True, text=True).stdout.strip()
-    run(compiler, "-sdk", sdk, "-target", f"{platform.machine()}-apple-macosx14.0",
+    run(compiler, "-sdk", sdk, "-target", f"{architecture or platform.machine()}-apple-macosx14.0",
         "-swift-version", "5", "-parse-as-library", "-O", "-o", executable, *sources)
     info = {"CFBundleIdentifier": IDENTIFIER, "CFBundleName": PRODUCT, "CFBundleDisplayName": PRODUCT,
             "CFBundleShortVersionString": VERSION, "CFBundleVersion": "1", "CFBundleExecutable": executable.name,
@@ -126,8 +126,13 @@ def build_panel(vendor, dst):
     for language in vendor_resources.glob("*.lproj"):
         shutil.copytree(language, resources / language.name)
     shutil.copy2(ROOT / "LICENSE", resources / "LICENSE")
-    run("/usr/bin/codesign", "--force", "--sign", "-", dst)
-    run("/usr/bin/codesign", "--verify", "--strict", dst)
+    sign_application(dst, signing_identity)
+
+
+def sign_application(app, identity=None):
+    flags = ["--options", "runtime", "--timestamp"] if identity else []
+    run("/usr/bin/codesign", "--force", *flags, "--sign", identity or "-", app)
+    run("/usr/bin/codesign", "--verify", "--strict", app)
 
 
 def private_file(path, data):

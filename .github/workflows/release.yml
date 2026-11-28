@@ -10,13 +10,13 @@ permissions:
 
 jobs:
   package:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: macos-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Package signed upstream software with installer
-        run: python3 scripts/package.py
-      - name: Publish release archives
+      - name: Build precompiled macOS installers
+        run: python3 scripts/build_dmg.py
+      - name: Publish disk images
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -26,6 +26,6 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release already exists. Update VERSION for a new release."
           else
-            gh release create "$TAG" dist/*.zip dist/SHA256SUMS --target "$GITHUB_SHA" \
+            gh release create "$TAG" dist/*.dmg dist/SHA256SUMS --target "$GITHUB_SHA" \
               --title "Token Monitor Desktop Companion ${VERSION}" --notes-file RELEASE.md
           fi

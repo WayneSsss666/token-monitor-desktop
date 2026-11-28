@@ -1,0 +1,9 @@
+Token Monitor Desktop Companion
+
+打开镜像里的「安装桌面用量面板」，点击「安装」。
+适用于 macOS 14 或更高版本。桌面面板与安装器已提前编译。
+
+包中包含官方签名的 Token Monitor 0.100.1。首次使用时，macOS 可能先提示打开官方应用。
+本发布版安装器的签名和公证状态见 GitHub Releases。在首次运行时，请按 macOS 提供的安全提示判断。
+
+GitHub: https://github.com/WayneSsss666/token-monitor-desktop

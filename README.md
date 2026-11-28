@@ -4,13 +4,15 @@
 
 ## 下载和安装
 
-1. 从仓库的 **Releases** 下载与你的 Mac 对应的包。M 系列芯片选 Apple Silicon，Intel 芯片选 Intel。
-2. 解压并运行 `install.command`。也可在终端执行 `./install.command`。
-3. 打开 Token Monitor 配置自己需要的订阅或 API 账户。面板会从本机记录里显示当天实际用过的模型，并按 Token 用量排列。
+1. 在 [Releases](https://github.com/WayneSsss666/token-monitor-desktop/releases/latest) 下载对应的 DMG。M 系列芯片选 Apple Silicon，Intel 芯片选 Intel。
+2. 双击 DMG，打开「安装桌面用量面板」，点击「安装」。
+3. 打开 Token Monitor 配置自己需要的订阅或 API 账户。面板会按 Token 用量显示当天实际使用的模型。
 
-需要 **macOS 14+** 和 **Xcode Command Line Tools**。可用 `xcode-select --install` 安装命令行工具。离线包内附官方签名的 Token Monitor 0.100.1 DMG。安装器会校验 SHA‑256 和开发团队签名，并在本机构建桌面面板。
+需要 **macOS 14+**。安装器和面板在发布前已编译，收件人的 Mac 无需安装 Xcode 或命令行工具。镜像内附官方签名的 Token Monitor 0.100.1。
 
-已有此版本的官方应用可直接使用。若装了其他版本，可以先将官方 0.100.1 应用放在另一个目录，然后运行 `./install.command --token-monitor-app "/path/to/Token Monitor.app"`。安装器会提示正在使用其他同步端或已有采集器的用户，便于保留原来的设置。
+**签名状态**：当前公开版本的自制安装器及桌面面板使用临时签名，尚未完成 Apple 公证。macOS 可能要求额外确认或阻止打开，具体以系统提示为准。随包的官方 Token Monitor 保留上游签名。
+
+已有官方 0.100.1 可直接复用。图形安装器支持升级本项目先前版本，沿用原位置、本机数据和后台任务。若已经使用不同版本的 Token Monitor，请先确认软件兼容性。
 
 ## 面板怎么更新
 
@@ -22,16 +24,17 @@
 
 本地数据通过带验证的回环接口传递。安装器在每台 Mac 上生成本机密钥。个人模型别名、账户、额度和会话记录来自使用者自己的 Token Monitor，发布包携带通用源码与原厂软件。
 
-## 卸载或构建
+## 卸载与开发
+
+源码目录保留卸载入口：
 
 ```sh
 ./install.command --uninstall
-./install.command --build-only "/tmp/Token Monitor Desktop Companion.app"
 ```
 
-自动启动在用户登录时注册。卸载会撤销本项目的后台任务，并在仍使用本项目数据源时恢复之前的 Token Monitor 同步设置。本机采集历史会移入应用支持目录里的备份文件夹。
+卸载会撤销本项目的后台任务，并在仍使用本项目数据源时恢复之前的 Token Monitor 同步设置。本机采集历史会移入应用支持目录里的备份文件夹。
 
-从源码生成两个下载包可运行 `python3 scripts/package.py`。
+发布端可运行 `python3 scripts/build_dmg.py` 生成两种架构的 DMG。已配置 Developer ID Application 和公证钥匙串档案时，可加 `--signing-identity` 和 `--notary-profile`。源码构建才需要 Python、Swift 编译器和 Xcode 命令行工具。
 
 ## 上游与许可
 
