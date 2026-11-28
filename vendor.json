@@ -1,0 +1,14 @@
+{
+  "version": "0.100.1",
+  "team": "Z9JR236A9N",
+  "assets": {
+    "arm64": {
+      "name": "Token-Monitor-0.100.1-arm64.dmg",
+      "sha256": "db8b8103255f1c248e30b468aad694b8a4575465c8fd4159af3d324dd9241cba"
+    },
+    "x86_64": {
+      "name": "Token-Monitor-0.100.1-x64.dmg",
+      "sha256": "e3cfe2b7daa049006e4938098b91ba2dbbce7108d040e4550462f2dd8ca9dfbc"
+    }
+  }
+}
